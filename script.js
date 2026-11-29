@@ -1,10 +1,68 @@
-// 1. Mobile Navigation Toggle
-function toggleMenu() {
+// 1. Mobile Side Panel Navigation
+function toggleMenu(forceClose = false) {
     const navList = document.getElementById('nav-list');
-    if (navList) {
-        navList.classList.toggle('show');
+    const backdrop = document.querySelector('.nav-backdrop');
+    const menuToggle = document.querySelector('.menu-toggle');
+
+    if (!navList) return;
+
+    const shouldOpen = forceClose ? false : !navList.classList.contains('show');
+    navList.classList.toggle('show', shouldOpen);
+    document.body.classList.toggle('panel-open', shouldOpen);
+
+    if (backdrop) backdrop.classList.toggle('show', shouldOpen);
+    if (menuToggle) menuToggle.setAttribute('aria-expanded', String(shouldOpen));
+
+    if (shouldOpen) {
+        const closeButton = navList.querySelector('.nav-close button');
+        if (closeButton) closeButton.focus();
+    } else if (menuToggle) {
+        menuToggle.focus();
     }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const navList = document.getElementById('nav-list');
+    const menuToggle = document.querySelector('.menu-toggle');
+
+    if (navList) {
+        navList.setAttribute('aria-label', 'Primary navigation');
+
+        if (!navList.querySelector('.nav-close')) {
+            const closeItem = document.createElement('li');
+            closeItem.className = 'nav-close';
+            closeItem.innerHTML = '<button type="button" aria-label="Close navigation menu">&times;</button>';
+            closeItem.querySelector('button').addEventListener('click', () => toggleMenu(true));
+            navList.prepend(closeItem);
+        }
+
+        navList.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => toggleMenu(true));
+        });
+    }
+
+    if (menuToggle) {
+        menuToggle.setAttribute('aria-controls', 'nav-list');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (!document.querySelector('.nav-backdrop')) {
+        const backdrop = document.createElement('button');
+        backdrop.type = 'button';
+        backdrop.className = 'nav-backdrop';
+        backdrop.setAttribute('aria-label', 'Close navigation menu');
+        backdrop.addEventListener('click', () => toggleMenu(true));
+        document.body.appendChild(backdrop);
+    }
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') toggleMenu(true);
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) toggleMenu(true);
+    });
+});
 
 // 2. Academics Course Filter (Used on academics.html)
 function filterCourses(category, btnElement) {
