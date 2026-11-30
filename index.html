@@ -3,33 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | Horizon Institute of Technology</title>
+    <title>Horizon Institute of Technology</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
         <div class="nav-container">
-            <a href="index.html" class="logo">🎓 Horizon <span>Institute</span></a>
+            <a href="#home" class="logo">🎓 Horizon <span>Institute</span></a>
             <button class="menu-toggle" onclick="toggleMenu()">☰</button>
             <nav>
                 <ul id="nav-list">
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="academics.html">Academics</a></li>
-                    <li><a href="admissions.html">Admissions</a></li>
-                    <li><a href="sitemap.html">Site Map</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#academics">Academics</a></li>
+                    <li><a href="#admissions">Admissions</a></li>
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main>
+        <section id="home" class="page-section">
         <div class="hero">
             <h1>Empowering Future Innovators</h1>
             <p>Welcome to Horizon Institute of Technology. Providing world-class education, cutting-edge research facilities, and holistic student development.</p>
-            <a href="admissions.html" class="btn">Apply for 2026 Intake</a>
+            <a href="#admissions" class="btn">Apply for 2026 Intake</a>
         </div>
 
         <h2>Institution Highlights</h2>
@@ -50,16 +50,105 @@
                 <p>A vibrant, diverse learning community representing over 30 countries.</p>
             </div>
         </div>
+        </section>
+
+        <section id="about" class="page-section">
+        <h1>About Horizon Institute</h1>
+        <p>Founded in 1998, Horizon Institute has grown from a regional technical college into a premier center for academic excellence and innovation.</p>
+        <div class="grid-3">
+            <div class="card">
+                <h3>🎯 Our Mission</h3>
+                <p>To deliver accessible, practical, and transformative education that equips learners to solve real-world challenges.</p>
+            </div>
+            <div class="card">
+                <h3>🔭 Our Vision</h3>
+                <p>To be a globally recognized hub for technological research, entrepreneurship, and ethical leadership.</p>
+            </div>
+            <div class="card">
+                <h3>🏛️ Accreditation</h3>
+                <p>Fully chartered and accredited by the Commission for Higher Education and ISO 9001 certified.</p>
+            </div>
+        </div>
+        </section>
+
+        <section id="academics" class="page-section">
+        <h1>Academic Programs</h1>
+        <p>Filter our accredited departments to find the right program for your career goals.</p>
+        <div class="filter-group">
+            <button class="filter-btn active" onclick="filterCourses('all', this)">All Faculties</button>
+            <button class="filter-btn" onclick="filterCourses('tech', this)">Computing & IT</button>
+            <button class="filter-btn" onclick="filterCourses('business', this)">Business & Economics</button>
+            <button class="filter-btn" onclick="filterCourses('science', this)">Applied Sciences</button>
+            <button class="filter-btn" onclick="filterCourses('arts', this)">Arts & Humanities</button>
+        </div>
+        <div class="grid-3" id="course-container">
+            <div class="card course-card" data-category="tech"><h3>BSc. Computer Science</h3><p><strong>Duration:</strong> 4 Years</p><p>Software engineering, artificial intelligence, and cloud architecture.</p></div>
+            <div class="card course-card" data-category="tech"><h3>Diploma in Cyber Security</h3><p><strong>Duration:</strong> 2 Years</p><p>Network defense, ethical hacking, and digital forensics training.</p></div>
+            <div class="card course-card" data-category="tech"><h3>BSc. Software Engineering</h3><p><strong>Duration:</strong> 4 Years</p><p>Software development lifecycle and agile methodologies.</p></div>
+            <div class="card course-card" data-category="business"><h3>Bachelor of Commerce</h3><p><strong>Duration:</strong> 4 Years</p><p>Finance, accounting, marketing, and supply chain.</p></div>
+            <div class="card course-card" data-category="science"><h3>BSc. Environmental Science</h3><p><strong>Duration:</strong> 4 Years</p><p>Climate sustainability and conservation research.</p></div>
+            <div class="card course-card" data-category="business"><h3>MBA Executive</h3><p><strong>Duration:</strong> 2 Years</p><p>Designed for professionals aiming for senior management roles.</p></div>
+            <div class="card course-card" data-category="science"><h3>BSc. Biotechnology</h3><p><strong>Duration:</strong> 4 Years</p><p>Genetics, microbiology, and healthcare laboratory techniques.</p></div>
+            <div class="card course-card" data-category="arts"><h3>BA. Digital Media</h3><p><strong>Duration:</strong> 3 Years</p><p>Graphic design, video production, and interactive media.</p></div>
+            <div class="card course-card" data-category="arts"><h3>MA. International Relations</h3><p><strong>Duration:</strong> 2 Years</p><p>Global diplomacy, policy analysis, and international law.</p></div>
+        </div>
+        </section>
+
+        <section id="admissions" class="page-section">
+        <h1>Admissions & Fee Estimator</h1>
+        <div class="grid-3">
+            <div class="card"><h3>Step 1: Check Requirements</h3><p>Ensure you meet the minimum grade requirements for your chosen program.</p></div>
+            <div class="card"><h3>Step 2: Submit Documents</h3><p>Provide certified academic transcripts, national ID/passport, and passport photo.</p></div>
+            <div class="card"><h3>Step 3: Receive Offer</h3><p>Applications are reviewed within 5 working days. Admission letters are sent by email.</p></div>
+        </div>
+        <div class="card" style="margin-top: 2rem;">
+            <h3>Interactive Semester Fee Estimator</h3>
+            <div class="form-group">
+                <label for="program-select">Select Program Level:</label>
+                <select id="program-select" onchange="calculateFee()">
+                    <option value="45000">Diploma Program (Base: KES 45,000 / sem)</option>
+                    <option value="75000">Undergraduate Degree (Base: KES 75,000 / sem)</option>
+                    <option value="55000">Postgraduate / Diploma (Base: KES 55,000 / sem)</option>
+                    <option value="110000">Postgraduate / Masters (Base: KES 110,000 / sem)</option>
+                    <option value="150000">Postgraduate / PhD (Base: KES 150,000 / sem)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><input type="checkbox" id="hostel-check" style="width: auto;" onchange="calculateFee()"> Include On-Campus Accommodation (+ 20,000 / sem)</label>
+            </div>
+            <p style="font-size: 1.2rem; font-weight: bold; color: var(--primary);">Estimated Total per Semester: KES <span id="fee-output">45,000</span></p>
+        </div>
+        </section>
+
+        <section id="contact" class="page-section">
+        <h1>Contact Us</h1>
+        <div class="grid-3">
+            <div class="card">
+                <h3>📍 Main Campus</h3>
+                <p>Horizon Avenue, Education District<br>P.O. Box 1024-00100</p>
+                <p style="margin-top: 1rem;"><strong>Hours:</strong> Mon - Fri, 8:00 AM - 5:00 PM</p>
+            </div>
+            <div class="card" style="grid-column: span 2;">
+                <h3>Send Us a Message</h3>
+                <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" required placeholder="Enter your full name"></div>
+                    <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" required placeholder="you@gmail.com"></div>
+                    <div class="form-group"><label for="message">Inquiry Details</label><textarea id="message" rows="4" required placeholder="How can our admissions or support team help you?"></textarea></div>
+                    <button type="submit" class="btn">Submit Inquiry</button>
+                </form>
+                <div id="form-feedback" class="alert">✅ Thank you! Your message has been received. Our admissions desk will reply within 24 hours.</div>
+            </div>
+        </div>
+        </section>
     </main>
 
     <footer>
         <div class="footer-links">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="academics.html">Academics</a>
-            <a href="admissions.html">Admissions</a>
-            <a href="sitemap.html">Site Map</a>
-            <a href="https://shacker001.github.io/Sh4cker/" target="_blank" rel="noopener noreferrer">Contact</a>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#academics">Academics</a>
+            <a href="#admissions">Admissions</a>
+            <a href="#contact">Contact</a>
         </div>
         <p>&copy; 2026 Horizon Institute of Technology. All Rights Reserved.</p>
     </footer>

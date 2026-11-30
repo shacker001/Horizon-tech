@@ -27,6 +27,15 @@ body {
     min-height: 100vh;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+.page-section {
+    scroll-margin-top: 110px;
+    margin-bottom: 4rem;
+}
+
 /* ================= NAVIGATION ================= */
 header {
     background-color: var(--primary);

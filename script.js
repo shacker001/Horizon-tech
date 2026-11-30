@@ -62,6 +62,21 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', () => {
         if (window.innerWidth > 768) toggleMenu(true);
     });
+
+    const sections = document.querySelectorAll('.page-section');
+    const navLinks = document.querySelectorAll('nav a');
+    if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+                    });
+                }
+            });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        sections.forEach(section => observer.observe(section));
+    }
 });
 
 // 2. Academics Course Filter (Used on academics.html)
